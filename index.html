@@ -58,10 +58,10 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:v
 <p class="lead">Computer science undergraduate at AUST. I solve algorithmic problems, build systems in C++ and Java, write web backends in Laravel, and run programming contests.</p>
 <ul class="links">
 <li><a href="mailto:zubaer.mahmud31@gmail.com">zubaer.mahmud31@gmail.com</a></li>
-<li><a href="https://github.com/XGNoir95">GitHub</a></li>
-<!-- TODO: replace YOUR_HANDLE with your real handles and add your LinkedIn URL -->
-<li><a href="https://codeforces.com/profile/YOUR_HANDLE">Codeforces</a></li>
-<li><a href="https://atcoder.jp/users/YOUR_HANDLE">AtCoder</a></li>
+<li><a href="https://github.com/zubaermahmud">GitHub</a></li>
+<!-- TODO: replace YOUR_HANDLE in the LinkedIn link with your real LinkedIn handle -->
+<li><a href="https://codeforces.com/profile/zubaer.mahmud31">Codeforces</a></li>
+<li><a href="https://atcoder.jp/users/ZMS31">AtCoder</a></li>
 <li><a href="https://www.linkedin.com/in/YOUR_HANDLE">LinkedIn</a></li>
 </ul>
 </header>
@@ -85,7 +85,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:v
 <li>Memory management: First, Best and Worst Fit allocation, and LRU page replacement.</li>
 <li>Thread-safe Java systems built with semaphores and condition variables.</li>
 </ul>
-<p class="tags"><a href="https://github.com/XGNoir95">Source on GitHub</a></p>
+<p class="tags"><a href="https://github.com/zubaermahmud/OS-algorithms">Source on GitHub</a></p>
 </div>
 </div>
 <div class="row">
@@ -148,7 +148,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:v
 <ul>
 <li>Organized the intra-AUST programming contest: 50 teams, 150 participants, and a team of volunteers I managed.</li>
 <li>Set and tested problems for both the preliminary and main rounds.</li>
-<li>Approached software companies for sponsorship, and organized and ran seminars.</li>
+<li>Contributed to sponsorship outreach to multiple software companies for AUST IUPC 2025 (130 teams, about 390 participants), which secured DSI as a sponsor. Also organized and ran seminars.</li>
 <li>Coordinated multiple teams, including the IT team, and worked with the faculty advisor to guide the club's decisions.</li>
 </ul>
 </div>
@@ -182,10 +182,26 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:v
 </main>
 <div class="status" aria-hidden="true"><span>Line 76, Column 276</span><span>Spaces: 2&nbsp;&nbsp;&nbsp;HTML</span></div>
 <script>
-const tabs=[...document.querySelectorAll(".tabs a")];
-const map=new Map(tabs.map(a=>[a.getAttribute("href").slice(1),a]));
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tabs.forEach(t=>t.classList.remove("on"));const t=map.get(e.target.id);if(t)t.classList.add("on")}})},{rootMargin:"-40% 0px -55% 0px"});
-map.forEach((_,id)=>{const el=document.getElementById(id);if(el)io.observe(el)});
+const nav=document.querySelector(".tabs");
+const tabs=[...nav.querySelectorAll("a")];
+const secs=tabs.map(a=>document.getElementById(a.getAttribute("href").slice(1)));
+let cur=-1,ticking=false;
+function setOn(i){
+  tabs.forEach((t,j)=>t.classList.toggle("on",j===i));
+  const t=tabs[i];
+  if(t.offsetLeft<nav.scrollLeft||t.offsetLeft+t.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=t.offsetLeft-12;
+}
+function update(){
+  ticking=false;
+  const line=window.innerHeight*0.35;
+  let i=0;
+  secs.forEach((el,j)=>{if(el&&el.getBoundingClientRect().top<=line)i=j});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)i=secs.length-1;
+  if(i!==cur){cur=i;setOn(i)}
+}
+addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+addEventListener("resize",update);
+update();
 </script>
 </body>
 </html>
